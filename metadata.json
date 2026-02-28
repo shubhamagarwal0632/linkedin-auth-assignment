@@ -1,0 +1,5 @@
+{
+  "name": "LinkedIn Auth Pro",
+  "description": "Professional LinkedIn OAuth 2.0 integration with Redux state management and Express backend.",
+  "requestFramePermissions": []
+}
