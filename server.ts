@@ -17,7 +17,10 @@ app.use(cookieParser());
 const CLIENT_ID = process.env.LINKEDIN_CLIENT_ID;
 const CLIENT_SECRET = process.env.LINKEDIN_CLIENT_SECRET;
 
-const rawAppUrl = process.env.APP_URL || 'http://localhost:3000';
+console.log('DEBUG: Client ID:', CLIENT_ID);
+console.log('DEBUG: Client Secret:', CLIENT_SECRET ? '***' : 'undefined');
+
+const rawAppUrl = 'http://localhost:3000/auth/linkedin/callback';
 const APP_URL = rawAppUrl.endsWith('/') ? rawAppUrl.slice(0, -1) : rawAppUrl;
 const REDIRECT_URI = `${APP_URL}/auth/linkedin/callback`;
 
@@ -27,6 +30,10 @@ app.get('/api/auth/linkedin/url', (req, res) => {
   const scope = 'openid profile email';
   const state = Math.random().toString(36).substring(7);
   const authUrl = `https://www.linkedin.com/oauth/v2/authorization?response_type=code&client_id=${CLIENT_ID}&redirect_uri=${encodeURIComponent(REDIRECT_URI)}&state=${state}&scope=${encodeURIComponent(scope)}`;
+  
+  console.log('DEBUG: Full Auth URL:', authUrl);
+  console.log('DEBUG: Client ID in URL:', CLIENT_ID);
+  console.log('DEBUG: Redirect URI in URL:', REDIRECT_URI);
   
   res.json({ url: authUrl, redirectUri: REDIRECT_URI });
 });
